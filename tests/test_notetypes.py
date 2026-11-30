@@ -2,15 +2,15 @@ import re
 from typing import cast
 
 import pytest
-from deckdock.format import Notetype, Template, check_deck
+from engrami.format import Notetype, Template, check_deck
 
 from compiler.notetypes import notetype_for
 
 TABLE = [
-    ("basic", "DeckDock Basic", "standard", ["Front", "Back"], 1),
-    ("reversed", "DeckDock Basic (and reversed)", "standard", ["Front", "Back"], 2),
-    ("cloze", "DeckDock Cloze", "cloze", ["Text", "Extra"], 1),
-    ("mcq", "DeckDock MCQ", "standard", ["Question", "Choices", "Explanation"], 1),
+    ("basic", "Engrami Basic", "standard", ["Front", "Back"], 1),
+    ("reversed", "Engrami Basic (and reversed)", "standard", ["Front", "Back"], 2),
+    ("cloze", "Engrami Cloze", "cloze", ["Text", "Extra"], 1),
+    ("mcq", "Engrami MCQ", "standard", ["Question", "Choices", "Explanation"], 1),
 ]
 FIELD_REF = re.compile(r"\{\{\s*(?:[#^/]\s*)?(?:cloze:)?([^{}:]+?)\s*\}\}")
 
@@ -50,7 +50,7 @@ def test_templates_reference_only_declared_fields(card_type: str):
 def test_mcq_includes_shuffle_script_on_both_sides():
     template = templates_of(notetype_for("mcq", "en"))[0]
     for side in (template["front"], template["back"]):
-        assert "deckdock-mcq:" in side
+        assert "engrami-mcq:" in side
         assert "sessionStorage" in side
         assert "__MCQ_JS__" not in side
     assert "dd-correct" in template["back"]
@@ -72,7 +72,7 @@ def test_output_passes_check_deck(card_type: str):
     notetype = notetype_for(card_type, "en")
     fields = {name: "<p>x</p>" for name in notetype["fields"]}
     data: dict[str, object] = {
-        "format": "deckdock/1",
+        "format": "engrami/1",
         "deck": {
             "id": "t",
             "edition": "en",

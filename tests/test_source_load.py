@@ -58,7 +58,7 @@ def test_missing_config_and_no_cards(make_project: MakeProject, tmp_path: Path):
     project, issues = load_project(tmp_path)
     assert project is None
     assert [str(i) for i in issues] == [
-        "deckdock.yaml: file not found",
+        "engrami.yaml: file not found",
         "cards: no card files found",
     ]
     _, issues = load_project(make_project({}))
@@ -67,18 +67,18 @@ def test_missing_config_and_no_cards(make_project: MakeProject, tmp_path: Path):
 
 def test_config_errors(make_project: MakeProject):
     root = make_project(
-        {"deckdock.yaml": "id: x\neditions: []\n", "cards/a.yaml": TWO_CARDS}
+        {"engrami.yaml": "id: x\neditions: []\n", "cards/a.yaml": TWO_CARDS}
     )
     _, issues = load_project(root)
     messages = [str(i) for i in issues]
-    assert any(m.startswith("deckdock.yaml: name: Field required") for m in messages)
-    assert any(m.startswith("deckdock.yaml: editions:") for m in messages)
+    assert any(m.startswith("engrami.yaml: name: Field required") for m in messages)
+    assert any(m.startswith("engrami.yaml: editions:") for m in messages)
 
 
 def test_duplicate_edition_codes_in_config(make_project: MakeProject):
     root = make_project(
         {
-            "deckdock.yaml": "id: x\nname: X\neditions: [fr, fr]\n",
+            "engrami.yaml": "id: x\nname: X\neditions: [fr, fr]\n",
             "cards/a.yaml": TWO_CARDS,
         }
     )
@@ -191,10 +191,10 @@ def test_source_schema_up_to_date():
 def test_edition_codes_must_be_slugs(make_project: MakeProject, code: str):
     config = f"id: x\nname: X\neditions: [fr, {json.dumps(code)}]\n"
     _, issues = load_project(
-        make_project({"deckdock.yaml": config, "cards/a.yaml": TWO_CARDS})
+        make_project({"engrami.yaml": config, "cards/a.yaml": TWO_CARDS})
     )
     assert [str(i) for i in issues] == [
-        f"deckdock.yaml: editions: Value error, invalid edition code {code!r} "
+        f"engrami.yaml: editions: Value error, invalid edition code {code!r} "
         + "(lowercase letters, digits and single dashes)"
     ]
 

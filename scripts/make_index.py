@@ -1,11 +1,11 @@
-"""Write `<dist>/index.json` (deckdock-index/1) from the `<dist>/*/deck.json` files."""
+"""Write `<dist>/index.json` (engrami-index/1) from the `<dist>/*/deck.json` files."""
 
 import json
 import sys
 from pathlib import Path
 from typing import cast
 
-INDEX_FORMAT = "deckdock-index/1"
+INDEX_FORMAT = "engrami-index/1"
 
 
 def make_index(dist: Path) -> dict[str, object]:

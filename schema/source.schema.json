@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "deckdock source",
-  "description": "A deckdock.yaml project file or a cards/*.yaml file.",
+  "title": "engrami source",
+  "description": "A engrami.yaml project file or a cards/*.yaml file.",
   "anyOf": [
     {
       "$ref": "#/$defs/ProjectConfig"
