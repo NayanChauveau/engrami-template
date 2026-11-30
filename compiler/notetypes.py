@@ -1,9 +1,9 @@
-"""The four built-in DeckDock notetypes, read from package-data template files."""
+"""The four built-in Engrami notetypes, read from package-data template files."""
 
 from importlib.resources import files
 from typing import Literal, TypedDict
 
-from deckdock.format import Notetype, Template
+from engrami.format import Notetype, Template
 
 LABELS: dict[str, dict[str, str]] = {
     "en": {"explanation": "Explanation"},
@@ -20,13 +20,13 @@ class _Spec(TypedDict):
 
 _SPECS: dict[str, _Spec] = {
     "basic": {
-        "name": "DeckDock Basic",
+        "name": "Engrami Basic",
         "kind": "standard",
         "fields": ["Front", "Back"],
         "templates": [("basic.front", "basic.back")],
     },
     "reversed": {
-        "name": "DeckDock Basic (and reversed)",
+        "name": "Engrami Basic (and reversed)",
         "kind": "standard",
         "fields": ["Front", "Back"],
         "templates": [
@@ -35,13 +35,13 @@ _SPECS: dict[str, _Spec] = {
         ],
     },
     "cloze": {
-        "name": "DeckDock Cloze",
+        "name": "Engrami Cloze",
         "kind": "cloze",
         "fields": ["Text", "Extra"],
         "templates": [("cloze.front", "cloze.back")],
     },
     "mcq": {
-        "name": "DeckDock MCQ",
+        "name": "Engrami MCQ",
         "kind": "standard",
         "fields": ["Question", "Choices", "Explanation"],
         "templates": [("mcq.front", "mcq.back")],

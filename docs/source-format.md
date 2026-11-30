@@ -2,21 +2,21 @@
 
 This is the format of the YAML files read by the example compiler of this repo (`compiler/`),
 which `uv run compile` turns into the
-[`deckdock/1`](https://github.com/NayanChauveau/deckdock/blob/main/spec/deckdock-1.md) JSON format.
-It is not part of the deckdock format: you can change it together with the compiler. Editor
+[`engrami/1`](https://github.com/NayanChauveau/engrami/blob/main/spec/engrami-1.md) JSON format.
+It is not part of the engrami format: you can change it together with the compiler. Editor
 support: [`schema/source.schema.json`](../schema/source.schema.json) (generated from the
 compiler's models). This page is a high-level description; the compiler is the reference.
 
 ## Layout
 
 ```
-deckdock.yaml      # project file
+engrami.yaml      # project file
 cards/**/*.yaml    # cards (.yaml or .yml), any number of files and sub-folders
 media/             # images and audio referenced by cards
 dist/              # compiler output (generated)
 ```
 
-## `deckdock.yaml`
+## `engrami.yaml`
 
 | Key | Required | Meaning |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ compiled deck refers to them by bare filename.
 Each compiled note gets the Anki GUID
 
 ```
-guid = guid_for("deckdock", deck_id, card_id, edition)
+guid = guid_for("engrami", deck_id, card_id, edition)
 ```
 
 where `guid_for` is compatible with `genanki.guid_for`: the values are joined with `"__"`, hashed

@@ -12,5 +12,5 @@ Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
 The tooling files (workflow, configuration) are covered by the MIT license in
 the `LICENSE` file. Once you replace the example cards with your own, choose
-the license of your content and update `license` in `deckdock.yaml` and this
+the license of your content and update `license` in `engrami.yaml` and this
 file.

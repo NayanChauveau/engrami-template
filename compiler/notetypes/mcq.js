@@ -6,7 +6,7 @@
     var items = Array.prototype.slice.call(list.children);
     var n = items.length;
     if (n < 2) return;
-    var key = "deckdock-mcq:" + qEl.textContent;
+    var key = "engrami-mcq:" + qEl.textContent;
     var reveal = !!document.querySelector(".dd-back");
 
     function valid(o) {
