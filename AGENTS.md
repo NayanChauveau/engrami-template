@@ -7,13 +7,13 @@ Read [CONTENT_GUIDELINES.md](CONTENT_GUIDELINES.md) before writing cards.
 
 An Anki deck written as YAML. The YAML in `cards/` is the source of truth. The compiler in
 `compiler/` turns it into one JSON file per edition (`dist/<edition>/deck.json` plus
-`dist/<edition>/media/`), in the [`deckdock/1`](https://github.com/NayanChauveau/deckdock/blob/main/spec/deckdock-1.md) format.
+`dist/<edition>/media/`), in the [`engrami/1`](https://github.com/NayanChauveau/engrami/blob/main/spec/engrami-1.md) format.
 
 ## Layout
 
 | Path | Role |
 | --- | --- |
-| `deckdock.yaml` | Deck id, name, icon, description, editions, license, homepage |
+| `engrami.yaml` | Deck id, name, icon, description, editions, license, homepage |
 | `cards/*.yaml` | Cards. One file per topic, many cards per file |
 | `media/` | Images and audio used by cards |
 | `dist/` | Compiler output. Generated, git-ignored. CI publishes it, plus `index.json` (from `scripts/make_index.py`), to the `dist` branch on each push to `main` |
@@ -24,7 +24,7 @@ An Anki deck written as YAML. The YAML in `cards/` is the source of truth. The c
 
 ## Hard rules
 
-- The deck `id` and the `editions` codes in `deckdock.yaml`, and every card `id`, are permanent once published.
+- The deck `id` and the `editions` codes in `engrami.yaml`, and every card `id`, are permanent once published.
   Anki note GUIDs are derived from them: changing any of them resets every user's review history. Never rename or reuse them.
 - Never change the structure (fields, templates, kind) of a published notetype: see "Changing a published notetype".
 - Ids are lowercase letters, digits and single dashes (`topic-subtopic-001`), unique across the whole project.
@@ -38,7 +38,7 @@ An Anki deck written as YAML. The YAML in `cards/` is the source of truth. The c
 
 A card's content is either written directly (same in every edition) or in one block per
 edition (`fr:`, `en:`, ...). A card present in only one edition is omitted from the others.
-Do not mix both styles in one card. Edition codes must match `editions` in `deckdock.yaml`.
+Do not mix both styles in one card. Edition codes must match `editions` in `engrami.yaml`.
 
 Common optional keys: `deck` (sub-deck path such as `Topic::Sub`, default is the root),
 `tags` (list), `status` (`draft` or `reviewed`).
@@ -119,18 +119,18 @@ uv run pytest
 ```
 
 Errors are reported as `path:line: message`. Fix all of them before committing. CI runs the
-tests, then compiles the deck and checks it with `deckdock check`, on every pull request and
-on `main`. To publish to the DeckDock hub, the repository needs the secret `DECKDOCK_TOKEN` and the variable `DECKDOCK_HUB_URL`; CI then uploads each edition on push to `main`. The version is the commit's time (UTC) and short SHA, so re-running the workflow of the same commit uploads the same version (the hub answers `already_published`). Only the publish step receives the token.
+tests, then compiles the deck and checks it with `engrami check`, on every pull request and
+on `main`. To publish to the Engrami hub, the repository needs the secret `ENGRAMI_TOKEN` and the variable `ENGRAMI_HUB_URL`; CI then uploads each edition on push to `main`. The version is the commit's time (UTC) and short SHA, so re-running the workflow of the same commit uploads the same version (the hub answers `already_published`). Only the publish step receives the token.
 
 ## Changing the compiler
 
 The compiler is an example: change it as you need. The only obligation is that the `dist/` it
-writes passes `deckdock check` (CI runs it). Where things live:
+writes passes `engrami check` (CI runs it). Where things live:
 
 | Path | Role |
 | --- | --- |
 | `compiler/cli.py` | `uv run compile`: arguments, exit code |
-| `compiler/source/models.py` | Pydantic models of `deckdock.yaml` and of cards; also generates `schema/source.schema.json` |
+| `compiler/source/models.py` | Pydantic models of `engrami.yaml` and of cards; also generates `schema/source.schema.json` |
 | `compiler/source/load.py` | Reads the YAML files, keeps line numbers for errors |
 | `compiler/source/validate.py` | Rules that models cannot express (ids, media, editions) |
 | `compiler/render/markdown.py` | Markdown to HTML for card text |
@@ -148,7 +148,7 @@ To add a card type:
    (check the diff: it must match the existing formatting).
 4. Add tests in `tests/` and run `uv run pytest`, then `uv run compile`.
 
-The library `deckdock` (a dependency) provides the format types, `check_dist`, `guid_for` and
+The library `engrami` (a dependency) provides the format types, `check_dist`, `guid_for` and
 `card_guid`; use them instead of re-implementing them.
 
 ### Changing a published notetype

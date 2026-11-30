@@ -46,11 +46,11 @@ def test_trailing_newline_card_id_rejected(make_project: MakeProject):
 def test_invalid_project_id(make_project: MakeProject):
     root = make_project(
         {
-            "deckdock.yaml": "id: Bad_Id\nname: T\neditions: [fr]\n",
+            "engrami.yaml": "id: Bad_Id\nname: T\neditions: [fr]\n",
             "cards/a.yaml": "cards:\n" + basic(),
         }
     )
-    assert messages(root) == ["deckdock.yaml: invalid project id 'Bad_Id'"]
+    assert messages(root) == ["engrami.yaml: invalid project id 'Bad_Id'"]
 
 
 def test_duplicate_id_across_files_names_both(make_project: MakeProject):
@@ -181,13 +181,13 @@ def test_empty_deck_segment(make_project: MakeProject):
 def test_name_dict_missing_edition(make_project: MakeProject):
     root = make_project(
         {
-            "deckdock.yaml": "id: t\nname: {fr: T}\ndescription: {fr: D}\neditions: [fr, en]\n",
+            "engrami.yaml": "id: t\nname: {fr: T}\ndescription: {fr: D}\neditions: [fr, en]\n",
             "cards/a.yaml": "cards:\n" + basic(),
         }
     )
     assert messages(root) == [
-        "deckdock.yaml: missing name for edition 'en'",
-        "deckdock.yaml: missing description for edition 'en'",
+        "engrami.yaml: missing name for edition 'en'",
+        "engrami.yaml: missing description for edition 'en'",
     ]
 
 
@@ -307,8 +307,8 @@ def test_media_directory_is_not_a_file(make_project: MakeProject):
 def test_icon_must_be_a_single_emoji(make_project: MakeProject, icon: str):
     root = make_project(
         {
-            "deckdock.yaml": f"id: test-deck\nname: T\nicon: {icon}\neditions: [fr]\n",
+            "engrami.yaml": f"id: test-deck\nname: T\nicon: {icon}\neditions: [fr]\n",
             "cards/a.yaml": "cards:\n" + basic(),
         }
     )
-    assert messages(root) == ["deckdock.yaml: icon must be a single emoji"]
+    assert messages(root) == ["engrami.yaml: icon must be a single emoji"]

@@ -1,17 +1,17 @@
 # pyright: reportAny=false, reportExplicitAny=false, reportUnknownVariableType=false, reportUnknownMemberType=false
-"""Read deckdock.yaml and cards/**/*.yaml, keeping line numbers for error messages."""
+"""Read engrami.yaml and cards/**/*.yaml, keeping line numbers for error messages."""
 
 import stat
 from pathlib import Path
 from typing import Any, cast
 
 import yaml
-from deckdock.issues import Issue
+from engrami.issues import Issue
 from pydantic import ValidationError
 
 from compiler.source.models import Card, LoadedCard, Project, ProjectConfig
 
-CONFIG_FILE = "deckdock.yaml"
+CONFIG_FILE = "engrami.yaml"
 CARDS_DIR = "cards"
 
 

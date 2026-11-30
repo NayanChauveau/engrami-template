@@ -15,10 +15,10 @@ cards:
     type: cloze
     tags: [hello]
     fr:
-      text: "Les decks DeckDock sont écrits en {{c1::YAML}}."
+      text: "Les decks Engrami sont écrits en {{c1::YAML}}."
       extra: Un fichier par thème, dans le dossier `cards/`.
     en:
-      text: "DeckDock decks are written in {{c1::YAML}}."
+      text: "Engrami decks are written in {{c1::YAML}}."
       extra: One file per topic, in the `cards/` folder.
 
   - id: hello-003
