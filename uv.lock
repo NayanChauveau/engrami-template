@@ -37,7 +37,7 @@ name = "deck-compiler"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "deckdock" },
+    { name = "engrami" },
     { name = "markdown-it-py" },
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -52,7 +52,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "deckdock", git = "https://github.com/NayanChauveau/deckdock?subdirectory=cli&tag=v0" },
+    { name = "engrami", git = "https://github.com/NayanChauveau/engrami?subdirectory=cli&tag=v0" },
     { name = "markdown-it-py", specifier = ">=3.0" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "pyyaml", specifier = ">=6.0.2" },
@@ -66,9 +66,9 @@ dev = [
 ]
 
 [[package]]
-name = "deckdock"
-version = "0.3.0"
-source = { git = "https://github.com/NayanChauveau/deckdock?subdirectory=cli&tag=v0#db78387930699b0d1c71d9fc5006a944e47d6fa0" }
+name = "engrami"
+version = "0.4.0"
+source = { git = "https://github.com/NayanChauveau/engrami?subdirectory=cli&tag=v0#288b220165d0e80d2c3d2d44879d26e42e30c3b4" }
 
 [[package]]
 name = "iniconfig"
