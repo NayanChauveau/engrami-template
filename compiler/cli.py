@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import cast
 
-from deckdock.issues import print_issues
+from engrami.issues import print_issues
 
 from compiler.builder import build
 from compiler.source.load import load_project
@@ -38,5 +38,5 @@ def main(argv: list[str] | None = None) -> int:
         return print_issues(issues)
     out_arg = cast(str | None, args.out)
     out = Path(out_arg) if out_arg is not None else root / "dist"
-    version = os.environ.get("DECKDOCK_VERSION", "dev")
+    version = os.environ.get("ENGRAMI_VERSION", "dev")
     return print_issues(build(root, out, version))

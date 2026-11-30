@@ -3,9 +3,9 @@
 import re
 from collections.abc import Iterator
 
-from deckdock.format import SLUG_RE
-from deckdock.format.emoji import is_single_emoji
-from deckdock.issues import Issue
+from engrami.format import SLUG_RE
+from engrami.format.emoji import is_single_emoji
+from engrami.issues import Issue
 
 from compiler.media import media_problem
 from compiler.render.markdown import render

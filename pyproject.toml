@@ -1,11 +1,11 @@
 [project]
 name = "deck-compiler"
 version = "0.1.0"
-description = "Example compiler: turns the YAML in this repo into deckdock/1 JSON."
+description = "Example compiler: turns the YAML in this repo into engrami/1 JSON."
 license = "MIT"
 requires-python = ">=3.13"
 dependencies = [
-    "deckdock",
+    "engrami",
     "pydantic>=2.9",
     "pyyaml>=6.0.2",
     "markdown-it-py>=3.0",
@@ -30,7 +30,7 @@ packages = ["compiler"]
 include = ["compiler/notetypes/*"]
 
 [tool.uv.sources]
-deckdock = { git = "https://github.com/NayanChauveau/deckdock", tag = "v0", subdirectory = "cli" }
+engrami = { git = "https://github.com/NayanChauveau/engrami", tag = "v0", subdirectory = "cli" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

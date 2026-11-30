@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from deckdock.format import check_dist
+from engrami.format import check_dist
 
 from compiler.builder import build
 from compiler.source.load import load_project
@@ -24,7 +24,7 @@ def test_hello_world_deck_compiles_to_a_valid_dist(tmp_path: Path):
             dict[str, dict[str, object]],
             json.loads((out / edition / "deck.json").read_text(encoding="utf-8")),
         )
-        assert compiled["deck"]["generator"] == "deck-compiler (deckdock-template)"
+        assert compiled["deck"]["generator"] == "deck-compiler (engrami-template)"
 
 
 @pytest.mark.parametrize("doc", ["AGENTS.md", "CONTENT_GUIDELINES.md", "README.md"])
@@ -34,7 +34,7 @@ def test_doc_card_examples_are_valid(tmp_path: Path, doc: str):
     assert blocks or doc != "AGENTS.md"
     if not blocks:
         return
-    _ = (tmp_path / "deckdock.yaml").write_text(
+    _ = (tmp_path / "engrami.yaml").write_text(
         "id: test-deck\nname: Test\neditions: [fr, en]\n", encoding="utf-8"
     )
     (tmp_path / "cards").mkdir()
@@ -60,5 +60,5 @@ def test_docs_state_ids_are_permanent(doc: str):
 )
 def test_docs_do_not_mention_removed_commands(doc: str):
     text = (REPO / doc).read_text(encoding="utf-8")
-    for removed in ("deckdock init", "deckdock build", "deckdock validate"):
+    for removed in ("engrami init", "engrami build", "engrami validate"):
         assert removed not in text

@@ -6,9 +6,9 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from deckdock.format import check_dist
-from deckdock.guid import card_guid
-from deckdock.issues import Issue
+from engrami.format import check_dist
+from engrami.guid import card_guid
+from engrami.issues import Issue
 
 from compiler.builder import build, compile_edition, deck_homepage
 from compiler.cli import main
@@ -80,7 +80,7 @@ def test_empty_edition_fails(make_project: MakeProject, tmp_path: Path):
     root = make_project({"cards/a.yaml": cards})
     out = tmp_path / "out"
     issues = build(root, out, "v")
-    assert [str(i) for i in issues] == ["deckdock.yaml: edition 'en' has no cards"]
+    assert [str(i) for i in issues] == ["engrami.yaml: edition 'en' has no cards"]
     assert not out.exists()
 
 
@@ -164,11 +164,11 @@ def test_version_from_env_or_dev(
 ):
     root = make_project({"cards/a.yaml": CARDS})
     monkeypatch.chdir(root)
-    monkeypatch.delenv("DECKDOCK_VERSION", raising=False)
+    monkeypatch.delenv("ENGRAMI_VERSION", raising=False)
     assert main([]) == 0
     deck = cast(dict[str, object], _read(root / "dist" / "fr" / "deck.json")["deck"])
     assert deck["version"] == "dev"
-    monkeypatch.setenv("DECKDOCK_VERSION", "2.0")
+    monkeypatch.setenv("ENGRAMI_VERSION", "2.0")
     assert main([]) == 0
     deck = cast(dict[str, object], _read(root / "dist" / "fr" / "deck.json")["deck"])
     assert deck["version"] == "2.0"
@@ -230,7 +230,7 @@ def test_name_description_str_or_dict(make_project: MakeProject):
         "id: test-deck\nname: {fr: Nom, en: Name}\ndescription: Same\n"
         "editions: [fr, en]\nlicense: MIT\noptions: {new_per_day: 5}\n"
     )
-    root = make_project({"deckdock.yaml": config, "cards/a.yaml": CARDS})
+    root = make_project({"engrami.yaml": config, "cards/a.yaml": CARDS})
     project, _ = load_project(root)
     assert project is not None
     deck, _ = compile_edition(project, "en", "v")
@@ -260,7 +260,7 @@ def test_refuses_to_clear_foreign_directory(make_project: MakeProject, tmp_path:
     _ = keep.write_text("x")
     issues = build(root, foreign, "v")
     assert [i.message for i in issues] == [
-        "refusing to overwrite non-deckdock directory"
+        "refusing to overwrite non-engrami directory"
     ]
     assert keep.read_text() == "x"
 
@@ -341,7 +341,7 @@ def test_edition_code_cannot_escape_out(tmp_path: Path, absolute: bool):
     code = str(escaped) if absolute else "../../escaped"
     root = tmp_path / "a" / "proj"
     (root / "cards").mkdir(parents=True)
-    _ = (root / "deckdock.yaml").write_text(
+    _ = (root / "engrami.yaml").write_text(
         f"id: x\nname: X\neditions: [{json.dumps(code)}]\n", encoding="utf-8"
     )
     _ = (root / "cards" / "a.yaml").write_text(
@@ -388,7 +388,7 @@ def test_copy_failure_is_an_issue(make_project: MakeProject, tmp_path: Path):
 def test_icon_copied_to_every_edition(make_project: MakeProject, tmp_path: Path):
     root = make_project(
         {
-            "deckdock.yaml": "id: test-deck\nname: Test\nicon: 📚\neditions: [fr, en]\n",
+            "engrami.yaml": "id: test-deck\nname: Test\nicon: 📚\neditions: [fr, en]\n",
             "cards/a.yaml": CARDS,
         }
     )

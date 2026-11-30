@@ -1,11 +1,11 @@
 # pyright: reportAny=false, reportExplicitAny=false, reportUnknownVariableType=false, reportUnknownMemberType=false
-"""Pydantic models of the YAML source (deckdock.yaml and cards/*.yaml)."""
+"""Pydantic models of the YAML source (engrami.yaml and cards/*.yaml)."""
 
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, ClassVar, Literal, cast
 
-from deckdock.format import SLUG_RE
+from engrami.format import SLUG_RE
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -224,15 +224,15 @@ class Project:
 
 
 def source_json_schema() -> dict[str, Any]:
-    """JSON Schema of deckdock.yaml and of cards files, for editor support."""
+    """JSON Schema of engrami.yaml and of cards files, for editor support."""
     _, defs = models_json_schema(
         [(ProjectConfig, "validation"), (CardFile, "validation")],
         ref_template="#/$defs/{model}",
     )
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "deckdock source",
-        "description": "A deckdock.yaml project file or a cards/*.yaml file.",
+        "title": "engrami source",
+        "description": "A engrami.yaml project file or a cards/*.yaml file.",
         "anyOf": [{"$ref": "#/$defs/ProjectConfig"}, {"$ref": "#/$defs/CardFile"}],
         **defs,
     }

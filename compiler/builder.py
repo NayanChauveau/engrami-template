@@ -1,4 +1,4 @@
-"""Compile a loaded project into one deckdock/1 deck per edition under the output directory."""
+"""Compile a loaded project into one engrami/1 deck per edition under the output directory."""
 
 import hashlib
 import json
@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import cast
 
-from deckdock.format import (
+from engrami.format import (
     FORMAT,
     CompiledDeck,
     Deck,
@@ -17,8 +17,8 @@ from deckdock.format import (
     Notetype,
     check_dist,
 )
-from deckdock.guid import card_guid
-from deckdock.issues import Issue
+from engrami.guid import card_guid
+from engrami.issues import Issue
 
 from compiler.media import media_problem
 from compiler.notetypes import notetype_for
@@ -40,7 +40,7 @@ def _localized(value: str | dict[str, str] | None, edition: str) -> str | None:
 
 
 def deck_homepage(configured: str | None, env: Mapping[str, str]) -> str | None:
-    """The deck's homepage: the one in deckdock.yaml, else the GitHub repository being built."""
+    """The deck's homepage: the one in engrami.yaml, else the GitHub repository being built."""
     if configured is not None:
         return configured
     server, repository = env.get("GITHUB_SERVER_URL"), env.get("GITHUB_REPOSITORY")
@@ -69,7 +69,7 @@ def _deck_object(project: Project, edition: str, version: str) -> Deck:
         deck["homepage"] = homepage
     if config.license is not None:
         deck["license"] = config.license
-    deck["generator"] = "deck-compiler (deckdock-template)"
+    deck["generator"] = "deck-compiler (engrami-template)"
     if config.options is not None:
         options = config.options
         deck["options"] = {}
@@ -203,7 +203,7 @@ def build(root: Path, out: Path, version: str) -> list[Issue]:
     except OSError as exc:
         return [Issue(str(out), f"cannot read output directory: {_os_error(exc)}")]
     if not clearable:
-        return [Issue(str(out), "refusing to overwrite non-deckdock directory")]
+        return [Issue(str(out), "refusing to overwrite non-engrami directory")]
 
     compiled: dict[str, tuple[CompiledDeck, dict[str, str]]] = {}
     guarded: set[str] = set()

@@ -6,4 +6,4 @@ repos:
         entry: uv run compile --validate-only
         language: system
         pass_filenames: false
-        files: ^(deckdock\.yaml|cards/|media/)
+        files: ^(engrami\.yaml|cards/|media/)

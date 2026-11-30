@@ -14,7 +14,7 @@ jobs:
     env:
       # Only whether the token is set: the token itself goes to the publish step alone, never to
       # the build steps (dependencies, tests, compiler).
-      HAS_HUB_TOKEN: ${{ secrets.DECKDOCK_TOKEN != '' }}
+      HAS_HUB_TOKEN: ${{ secrets.ENGRAMI_TOKEN != '' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -33,13 +33,13 @@ jobs:
         run: |
           committed="$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)"
           version="${committed}+${GITHUB_SHA::7}"
-          echo "DECKDOCK_VERSION=${version}" >> "$GITHUB_ENV"
+          echo "ENGRAMI_VERSION=${version}" >> "$GITHUB_ENV"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Compile the deck
         run: uv run --locked compile
 
-      - uses: NayanChauveau/deckdock/action@v0
+      - uses: NayanChauveau/engrami/action@v0
         with:
           command: check
           path: dist
@@ -49,15 +49,15 @@ jobs:
           name: deck
           path: dist/
 
-      - name: Publish to DeckDock hub
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAS_HUB_TOKEN == 'true' && vars.DECKDOCK_HUB_URL != ''
-        uses: NayanChauveau/deckdock/action@v0
+      - name: Publish to Engrami hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAS_HUB_TOKEN == 'true' && vars.ENGRAMI_HUB_URL != ''
+        uses: NayanChauveau/engrami/action@v0
         env:
-          DECKDOCK_TOKEN: ${{ secrets.DECKDOCK_TOKEN }}
+          ENGRAMI_TOKEN: ${{ secrets.ENGRAMI_TOKEN }}
         with:
           command: publish
           path: dist
-          hub-url: ${{ vars.DECKDOCK_HUB_URL }}
+          hub-url: ${{ vars.ENGRAMI_HUB_URL }}
 
   # After each push to main, the `dist` branch holds the compiled deck (index.json at its root).
   publish-dist:
@@ -83,7 +83,7 @@ jobs:
       - name: Push dist to the dist branch
         working-directory: dist
         env:
-          DECKDOCK_VERSION: ${{ needs.build.outputs.version }}
+          ENGRAMI_VERSION: ${{ needs.build.outputs.version }}
           GITHUB_TOKEN_VALUE: ${{ github.token }}
         run: |
           git init -q
@@ -91,5 +91,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Publish ${DECKDOCK_VERSION}"
+          git commit -q -m "Publish ${ENGRAMI_VERSION}"
           git push --force "https://x-access-token:${GITHUB_TOKEN_VALUE}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/dist

@@ -17,12 +17,12 @@ def outside_github_actions(monkeypatch: pytest.MonkeyPatch) -> None:
 def make_project(tmp_path: Path) -> Callable[[dict[str, str | bytes]], Path]:
     """Write `files` (relative path -> content) under tmp_path and return the root.
 
-    A minimal valid deckdock.yaml is provided unless the key is present.
+    A minimal valid engrami.yaml is provided unless the key is present.
     """
 
     def _make(files: dict[str, str | bytes]) -> Path:
         files = dict(files)
-        _ = files.setdefault("deckdock.yaml", DEFAULT_CONFIG)
+        _ = files.setdefault("engrami.yaml", DEFAULT_CONFIG)
         for rel, content in files.items():
             target = tmp_path / rel
             target.parent.mkdir(parents=True, exist_ok=True)
