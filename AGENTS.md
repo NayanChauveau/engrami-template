@@ -120,7 +120,7 @@ uv run pytest
 
 Errors are reported as `path:line: message`. Fix all of them before committing. CI runs the
 tests, then compiles the deck and checks it with `engrami check`, on every pull request and
-on `main`. To publish to the Engrami hub, the repository needs the secret `ENGRAMI_TOKEN` and the variable `ENGRAMI_HUB_URL`; CI then uploads each edition on push to `main`. The version is the commit's time (UTC) and short SHA, so re-running the workflow of the same commit uploads the same version (the hub answers `already_published`). Only the publish step receives the token.
+on `main`. To publish to the Engrami hub, link the repository on Engrami ("Link the GitHub repository" in the deck's author page) and set the variable `ENGRAMI_HUB_URL` in the repository settings; CI then uploads each edition on push to `main`, in its own `publish` job, the only job granted `id-token: write`. No secret is needed: the hub trusts the workflow itself (GitHub's OIDC identity). Do not add an `ENGRAMI_TOKEN` secret for publishing from GitHub; it is only for publishing outside GitHub Actions, or for a repository that is not linked yet. With the variable set and neither a link nor the secret, the publish job fails and says what to do. The version is the commit's time (UTC) and short SHA, so re-running the workflow of the same commit uploads the same version (the hub answers `already_published`). The deck's `homepage` is shown as the deck's website ("Deck website"); the verified source comes from the linked repository.
 
 ## Changing the compiler
 
