@@ -1,0 +1,21 @@
+{
+  "format": "engrami-index/1",
+  "editions": [
+    {
+      "edition": "en",
+      "name": "My deck",
+      "language": [
+        "en"
+      ],
+      "version": "2026-12-30T04:41:36Z+c4f1cdc"
+    },
+    {
+      "edition": "fr",
+      "name": "Mon deck",
+      "language": [
+        "fr"
+      ],
+      "version": "2026-12-30T04:41:36Z+c4f1cdc"
+    }
+  ]
+}
