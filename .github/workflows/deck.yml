@@ -11,10 +11,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # Only whether the token is set: the token itself goes to the publish step alone, never to
-      # the build steps (dependencies, tests, compiler).
-      HAS_HUB_TOKEN: ${{ secrets.ENGRAMI_TOKEN != '' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -49,10 +45,21 @@ jobs:
           name: deck
           path: dist/
 
-      - name: Publish to Engrami hub
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAS_HUB_TOKEN == 'true' && vars.ENGRAMI_HUB_URL != ''
-        uses: NayanChauveau/engrami/action@v0
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENGRAMI_HUB_URL != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: deck
+          path: dist
+      - uses: NayanChauveau/engrami/action@v0
         env:
+          # Only for repositories not linked yet; delete the secret once the deck publishes verified.
           ENGRAMI_TOKEN: ${{ secrets.ENGRAMI_TOKEN }}
         with:
           command: publish

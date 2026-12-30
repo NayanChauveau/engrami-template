@@ -22,7 +22,7 @@ This repo ships with three example cards (basic, cloze, multiple choice) in Fren
 
 5. **Push.** CI runs the tests, compiles the deck and checks the result.
 
-To publish to the hub, add the secret `ENGRAMI_TOKEN` and the variable `ENGRAMI_HUB_URL` in the repository settings; pushes to `main` then upload each edition. The version is the commit's time (UTC) and short SHA, so re-running the workflow of the same commit uploads the same version (the hub answers `already_published`). Only the publish step receives the token. The deck's `homepage` defaults to this repository's address, which the hub shows as the deck's source.
+To publish to the hub, link the repository on Engrami ("Link the GitHub repository" in the deck's author page), set the variable `ENGRAMI_HUB_URL` in the repository settings, and push to `main`: each edition is then uploaded, and the hub trusts the workflow itself (GitHub's OIDC identity), so no secret is needed. The secret `ENGRAMI_TOKEN` is only for publishing outside GitHub Actions, or for a repository that is not linked yet. The version is the commit's time (UTC) and short SHA, so re-running the workflow of the same commit uploads the same version (the hub answers `already_published`). Publishing runs in its own `publish` job, after the build: no build step (dependencies, tests, compiler) can obtain a publishing credential. The deck's `homepage` defaults to this repository's address, which the hub shows as the deck's website ("Deck website"); the verified source comes from the linked repository, not from `homepage`.
 
 Repositories created from an earlier version of this template need no change: `icon` and the automatic `homepage` are optional.
 
